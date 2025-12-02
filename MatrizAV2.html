@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Manipulação de Matrizes e Transformações</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<h2>Manipulador de Matrizes</h2>
+
+<h3>Matriz A</h3>
+<label for="linhasA">Linhas:</label>
+<input type="number" id="linhasA" value="2">
+<label for="colunasA">Colunas:</label>
+<input type="number" id="colunasA" value="2">
+<button id="btnA" onclick="criarMatrizA()">Criar A</button>
+
+<h3>Matriz B</h3>
+<label for="linhasB">Linhas:</label>
+<input type="number" id="linhasB" value="2">
+<label for="colunasB">Colunas:</label>
+<input type="number" id="colunasB" value="1">
+<button id="btnB" onclick="criarMatrizB()" disabled>Criar B</button>
+
+<button id="btnReset" onclick="resetar()">Resetar</button>
+
+<div id="matrizA-container"></div>
+<div id="matrizB-container"></div>
+
+<h3>Menu de Categorias</h3>
+<div id="menu-categorias">
+    <button onclick="mostrarCategoria(1)">Operações Básicas</button>
+    <button onclick="mostrarCategoria(2)">Escalonamento / Solve</button>
+    <button onclick="mostrarCategoria(3)">Transformações Geométricas</button>
+    <button onclick= "pageRank()">PageRank</button>
+    <button onclick= "mostrarCategoria(4)">Questões Resolvidas</button>
+
+</div>
+
+<div id="parametros-container"></div>
+<div id="operacoes-container"></div>
+<div id="questoes-container"></div>
+
+<hr>
+<h3>Visualização 2D/3D da Transformação</h3>
+<canvas id="transformacaoCanvas" width="600" height="400"></canvas>
+<hr>
+
+<div id="resultado-container">
+    <h3 id="q5"></h3>
+    <h3 id="q6"></h3>
+    <h3 id="q7"></h3>
+    <h3 id="q8"></h3>
+</div>
+
+<script src="Script.js">
+</script>
+</body>
+</html>
