@@ -690,7 +690,7 @@ function pageRank(A) {
 
     let iter = 0;
 
-    //Loop para fazer as iterações e achar o rank de cada página em ordem decrescente
+    //Loop para fazer as iterações e achar o rank de cada página
     for (iter = 1; iter <= maxIter; iter++) {
         let u = multMatVet(A, a0);
         let hn = u.map(x => x / norma(u));
@@ -707,10 +707,12 @@ function pageRank(A) {
         a0 = an;
     }
 
+    //Colocar o rank das páginas em ordem decrescente 
     let ranking = a0
         .map((v, i) => ({ page: i + 1, valor: v }))
         .sort((a, b) => b.valor - a.valor);
 
+    //Imprimir o nº de iterações e o rank das páginas
     mostrarResultadoTitulo(
         `PageRank (Convergiu em ${iter} iterações)`,
         ranking.map(item => [`Página ${item.page}`, item.valor.toFixed(6)])
