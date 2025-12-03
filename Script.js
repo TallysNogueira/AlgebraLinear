@@ -653,7 +653,7 @@ function pageRank(A) {
     let tol = 0.0001;  //Critério de parada       
     let maxIter = 1000; //Quantidade de iterações 
 
-    //Criação do vetor autoridade
+    //Criação do vetor autoridade inicial
     let a0 = Array(A.length).fill(0);
     for (let j = 0; j < A.length; j++) {
         for (let i = 0; i < A.length; i++) {
@@ -698,12 +698,13 @@ function pageRank(A) {
         let v = multMatTranspVet(A, hn);
         let an = v.map(x => x / norma(v));
 
+        //Se a diferença entre o vetor atual e o anterior for menor ou igual a tolerância o loop para
         let erro = norma(an.map((val, i) => val - a0[i]));
         if (erro <= tol) {
             a0 = an;
             break;
         }
-
+        //Se não for o caso atualiza o vetor de autoridade
         a0 = an;
     }
 
